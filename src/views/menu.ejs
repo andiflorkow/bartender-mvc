@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Cocktail Menu</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>🍸 Cocktail Menu</h1>
+    <% if (error) { %>
+      <p style="color:red;"><%= error %></p>
+    <% } %>
+    <form method="POST" action="/menu/order">
+      <label>Your Name:</label>
+      <input name="customerName" required>
+      <label>Choose Drink:</label>
+      <select name="cocktailId" required>
+        <option value="">--Select--</option>
+        <% cocktails.forEach(c => { %>
+          <option value="<%= c.id %>"><%= c.name %> ($<%= c.price.toFixed(2) %>)</option>
+        <% }) %>
+      </select>
+      <label>Notes (optional):</label>
+      <textarea name="notes"></textarea>
+      <button class="btn" type="submit">Place Order</button>
+    </form>
+  </div>
+</body>
+</html>

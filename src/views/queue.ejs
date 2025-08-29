@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Order Queue</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>📋 Order Queue</h1>
+    <table>
+      <tr>
+        <th>ID</th><th>Name</th><th>Drink</th><th>Notes</th><th>Status</th><th>Update</th>
+      </tr>
+      <% if (orders.length === 0) { %>
+        <tr><td colspan="6">No open orders.</td></tr>
+      <% } %>
+      <% orders.forEach(o => { %>
+        <tr>
+          <td><%= o.id %></td>
+          <td><%= o.customerName %></td>
+          <td><%= o.cocktailName %></td>
+          <td><%= o.notes %></td>
+          <td><%= o.status %></td>
+          <td>
+            <form method="POST" action="/orders/<%= o.id %>/status">
+              <select name="status">
+                <% STATUSES.forEach(s => { %>
+                  <option value="<%= s %>" <%= s === o.status ? 'selected' : '' %>><%= s %></option>
+                <% }) %>
+              </select>
+              <button class="btn" type="submit">Save</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  </div>
+</body>
+</html>
